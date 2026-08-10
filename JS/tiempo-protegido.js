@@ -59,6 +59,29 @@
         render();
     });
 
+    // Una respuesta por rotación: deshabilita en el dropdown las rotaciones
+    // que ya tienen una fila guardada en la Sheet.
+    function markUsedRotations(usedRotations) {
+        Array.from(rotationSelect.options).forEach((opt) => {
+            if (opt.value && usedRotations.indexOf(opt.value) !== -1) {
+                const label = opt.value;
+                opt.setAttribute('value', label);
+                opt.disabled = true;
+                opt.textContent = label + ' (ya registrada)';
+            }
+        });
+    }
+
+    function loadUsedRotations() {
+        if (SHEET_ENDPOINT.startsWith('REEMPLAZA_')) return;
+        fetch(SHEET_ENDPOINT)
+            .then((res) => res.json())
+            .then((data) => markUsedRotations(data.usedRotations || []))
+            .catch(() => {
+                // Si no se puede consultar la Sheet, se deja el dropdown sin restricciones.
+            });
+    }
+
     function toggleDay(day, btn) {
         const index = selectedDays.indexOf(day);
         if (index === -1) {
@@ -160,6 +183,10 @@
         confirmBtn.disabled = true;
         confirmResult.textContent = 'Guardando…';
 
+        // mode: 'no-cors' evita el preflight que Apps Script no maneja, pero
+        // como consecuencia la respuesta llega opaca: no podemos leer si el
+        // backend la rechazó por duplicada. Por eso el dropdown ya bloquea
+        // rotaciones repetidas de antemano (ver loadUsedRotations).
         fetch(SHEET_ENDPOINT, {
             method: 'POST',
             mode: 'no-cors',
@@ -176,5 +203,6 @@
             });
     });
 
+    loadUsedRotations();
     render();
 })();
