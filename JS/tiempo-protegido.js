@@ -1,6 +1,11 @@
 (function () {
+    // Reemplaza esta URL por la de tu propio deployment de Google Apps Script
+    // (Extensiones > Apps Script > Implementar > Nueva implementación > Aplicación web).
+    const SHEET_ENDPOINT = 'REEMPLAZA_CON_TU_URL_DE_APPS_SCRIPT';
+
     const TOTAL_STEPS = 4;
     let currentStep = 1;
+    let selectedRotation = '';
     const selectedDays = [];
     const blockByDay = {};
 
@@ -9,9 +14,11 @@
     const backBtn = document.getElementById('backBtn');
     const nextBtn = document.getElementById('nextBtn');
     const confirmBtn = document.getElementById('confirmBtn');
+    const rotationSelect = document.getElementById('rotationSelect');
     const daysGrid = document.getElementById('daysGrid');
     const blocksList = document.getElementById('blocksList');
     const blocksEmptyHint = document.getElementById('blocksEmptyHint');
+    const summaryRotation = document.getElementById('summaryRotation');
     const summary = document.getElementById('summary');
     const summaryEmptyHint = document.getElementById('summaryEmptyHint');
     const confirmResult = document.getElementById('confirmResult');
@@ -31,7 +38,9 @@
         nextBtn.hidden = currentStep === TOTAL_STEPS;
         confirmBtn.hidden = currentStep !== TOTAL_STEPS;
 
-        if (currentStep === 2) {
+        if (currentStep === 1) {
+            nextBtn.disabled = !selectedRotation;
+        } else if (currentStep === 2) {
             nextBtn.disabled = selectedDays.length === 0;
         } else if (currentStep === 3) {
             renderBlocksStep();
@@ -44,6 +53,11 @@
             renderSummary();
         }
     }
+
+    rotationSelect.addEventListener('change', () => {
+        selectedRotation = rotationSelect.value;
+        render();
+    });
 
     function toggleDay(day, btn) {
         const index = selectedDays.indexOf(day);
@@ -99,6 +113,7 @@
     }
 
     function renderSummary() {
+        summaryRotation.textContent = 'Rotación: ' + selectedRotation;
         summary.innerHTML = '';
         const days = selectedDays.filter((day) => blockByDay[day]);
         summaryEmptyHint.style.display = days.length === 0 ? 'block' : 'none';
@@ -126,9 +141,39 @@
     });
 
     confirmBtn.addEventListener('click', () => {
+        const payload = {
+            rotation: selectedRotation,
+            blocks: selectedDays
+                .filter((day) => blockByDay[day])
+                .map((day) => ({ day: day, block: blockByDay[day] }))
+        };
+
         confirmResult.style.display = 'block';
-        confirmResult.textContent = '✓ Tiempo Protegido registrado para la rotación (mock). El guardado y envío real todavía están por definir.';
+        confirmResult.classList.remove('is-error');
+
+        if (SHEET_ENDPOINT.startsWith('REEMPLAZA_')) {
+            confirmResult.classList.add('is-error');
+            confirmResult.textContent = 'Falta conectar la Google Sheet: reemplaza SHEET_ENDPOINT en JS/tiempo-protegido.js con la URL de tu Apps Script.';
+            return;
+        }
+
         confirmBtn.disabled = true;
+        confirmResult.textContent = 'Guardando…';
+
+        fetch(SHEET_ENDPOINT, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(payload)
+        })
+            .then(() => {
+                confirmResult.textContent = '✓ Tiempo Protegido guardado para ' + selectedRotation + '.';
+            })
+            .catch(() => {
+                confirmBtn.disabled = false;
+                confirmResult.classList.add('is-error');
+                confirmResult.textContent = 'No se pudo guardar. Revisa tu conexión e intenta de nuevo.';
+            });
     });
 
     render();

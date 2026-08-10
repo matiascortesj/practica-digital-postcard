@@ -30,7 +30,21 @@
                 <p>Vas a definir los bloques de <strong>Tiempo Protegido</strong> para los residentes de esta rotación.</p>
                 <p>Elegirás los días de la semana y si el bloque es en la mañana (AM) o la tarde (PM). Esta selección queda fija para toda la rotación: los residentes a tu cargo tendrán Tiempo Protegido en esos bloques mientras dure.</p>
                 <div class="info-box">
-                    <p><strong>Rotación:</strong> <span class="placeholder">por definir</span></p>
+                    <label for="rotationSelect"><strong>Rotación</strong></label>
+                    <select id="rotationSelect" class="rotation-select">
+                        <option value="" disabled selected>Selecciona una rotación</option>
+                        <option>Urgencias UC</option>
+                        <option>Radiología UC</option>
+                        <option>Traumatología Deportiva UC</option>
+                        <option>Tobillo y Pie UC</option>
+                        <option>Rodilla UC</option>
+                        <option>Cadera UC</option>
+                        <option>Mano UC</option>
+                        <option>Hombro UC</option>
+                        <option>Columna UC</option>
+                        <option>Infantil UC</option>
+                        <option>Tumores UC</option>
+                    </select>
                 </div>
             </section>
 
@@ -59,6 +73,7 @@
             <section class="step" data-step="4">
                 <h2>Revisa la selección</h2>
                 <p>Este será el Tiempo Protegido fijo para los residentes de esta rotación.</p>
+                <p id="summaryRotation" class="summary-rotation"></p>
                 <div class="summary" id="summary"></div>
                 <p class="empty-hint" id="summaryEmptyHint">No hay bloques seleccionados todavía.</p>
                 <div class="confirm-result" id="confirmResult"></div>
