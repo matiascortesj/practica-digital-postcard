@@ -26,18 +26,18 @@
         <main class="wizard-body">
             <!-- Paso 1: Bienvenida -->
             <section class="step is-active" data-step="1">
-                <h2>Hola, residente</h2>
-                <p>Estás por seleccionar tus bloques de <strong>Tiempo Protegido</strong> para tu rotación.</p>
-                <p>Elegirás los días de la semana en que quieres tu bloque, y luego si prefieres la mañana (AM) o la tarde (PM) para cada uno. Al final revisarás tu selección antes de confirmar.</p>
+                <h2>Hola, profesor</h2>
+                <p>Vas a definir los bloques de <strong>Tiempo Protegido</strong> para los residentes de esta rotación.</p>
+                <p>Elegirás los días de la semana y si el bloque es en la mañana (AM) o la tarde (PM). Esta selección queda fija para toda la rotación: los residentes a tu cargo tendrán Tiempo Protegido en esos bloques mientras dure.</p>
                 <div class="info-box">
-                    <p><strong>Semana de rotación:</strong> <span class="placeholder">por definir</span></p>
-                    <p><strong>Bloques ya ocupados:</strong> <span class="placeholder">por definir</span></p>
+                    <p><strong>Rotación:</strong> <span class="placeholder">por definir</span></p>
+                    <p><strong>Bloques ya ocupados por otras rotaciones:</strong> <span class="placeholder">por definir</span></p>
                 </div>
             </section>
 
             <!-- Paso 2: Elegir días -->
             <section class="step" data-step="2">
-                <h2>¿Qué días quieres tu Tiempo Protegido?</h2>
+                <h2>¿Qué días tendrán Tiempo Protegido?</h2>
                 <p>Selecciona uno o más días. Podrás elegir mañana o tarde para cada uno en el siguiente paso.</p>
                 <div class="days-grid" id="daysGrid">
                     <button type="button" class="day-btn" data-day="Lunes">Lunes</button>
@@ -58,7 +58,8 @@
 
             <!-- Paso 4: Confirmar -->
             <section class="step" data-step="4">
-                <h2>Revisa tu selección</h2>
+                <h2>Revisa la selección</h2>
+                <p>Este será el Tiempo Protegido fijo para los residentes de esta rotación.</p>
                 <div class="summary" id="summary"></div>
                 <p class="empty-hint" id="summaryEmptyHint">No hay bloques seleccionados todavía.</p>
                 <div class="confirm-result" id="confirmResult"></div>

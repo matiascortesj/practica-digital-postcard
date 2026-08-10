@@ -127,7 +127,7 @@
 
     confirmBtn.addEventListener('click', () => {
         confirmResult.style.display = 'block';
-        confirmResult.textContent = '✓ Selección registrada (mock). El guardado y envío real todavía están por definir.';
+        confirmResult.textContent = '✓ Tiempo Protegido registrado para la rotación (mock). El guardado y envío real todavía están por definir.';
         confirmBtn.disabled = true;
     });
 
