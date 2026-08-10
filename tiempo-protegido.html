@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección de Tiempo Protegido — CSCE UC</title>
+    <link rel="stylesheet" href="CSS/tiempo-protegido.css">
+</head>
+<body>
+    <div class="wizard">
+        <header class="wizard-header">
+            <img src="Images/logo1.jpeg" alt="CSCE UC" class="wizard-logo">
+            <div>
+                <h1>Selección de Tiempo Protegido</h1>
+                <p class="wizard-subtitle">CSCE UC · Departamento de Ortopedia y Traumatología UC</p>
+            </div>
+        </header>
+
+        <ol class="progress" id="progress">
+            <li class="progress-step is-active" data-step="1"><span>1</span>Bienvenida</li>
+            <li class="progress-step" data-step="2"><span>2</span>Días</li>
+            <li class="progress-step" data-step="3"><span>3</span>Bloques</li>
+            <li class="progress-step" data-step="4"><span>4</span>Confirmar</li>
+        </ol>
+
+        <main class="wizard-body">
+            <!-- Paso 1: Bienvenida -->
+            <section class="step is-active" data-step="1">
+                <h2>Hola, residente</h2>
+                <p>Estás por seleccionar tus bloques de <strong>Tiempo Protegido</strong> para tu rotación.</p>
+                <p>Elegirás los días de la semana en que quieres tu bloque, y luego si prefieres la mañana (AM) o la tarde (PM) para cada uno. Al final revisarás tu selección antes de confirmar.</p>
+                <div class="info-box">
+                    <p><strong>Semana de rotación:</strong> <span class="placeholder">por definir</span></p>
+                    <p><strong>Bloques ya ocupados:</strong> <span class="placeholder">por definir</span></p>
+                </div>
+            </section>
+
+            <!-- Paso 2: Elegir días -->
+            <section class="step" data-step="2">
+                <h2>¿Qué días quieres tu Tiempo Protegido?</h2>
+                <p>Selecciona uno o más días. Podrás elegir mañana o tarde para cada uno en el siguiente paso.</p>
+                <div class="days-grid" id="daysGrid">
+                    <button type="button" class="day-btn" data-day="Lunes">Lunes</button>
+                    <button type="button" class="day-btn" data-day="Martes">Martes</button>
+                    <button type="button" class="day-btn" data-day="Miércoles">Miércoles</button>
+                    <button type="button" class="day-btn" data-day="Jueves">Jueves</button>
+                    <button type="button" class="day-btn" data-day="Viernes">Viernes</button>
+                </div>
+            </section>
+
+            <!-- Paso 3: Elegir AM/PM -->
+            <section class="step" data-step="3">
+                <h2>¿Mañana o tarde?</h2>
+                <p>Elige el bloque para cada día seleccionado.</p>
+                <div class="blocks-list" id="blocksList"></div>
+                <p class="empty-hint" id="blocksEmptyHint">Vuelve al paso anterior y elige al menos un día.</p>
+            </section>
+
+            <!-- Paso 4: Confirmar -->
+            <section class="step" data-step="4">
+                <h2>Revisa tu selección</h2>
+                <div class="summary" id="summary"></div>
+                <p class="empty-hint" id="summaryEmptyHint">No hay bloques seleccionados todavía.</p>
+                <div class="confirm-result" id="confirmResult"></div>
+            </section>
+        </main>
+
+        <footer class="wizard-footer">
+            <button type="button" class="btn btn-secondary" id="backBtn">Atrás</button>
+            <button type="button" class="btn btn-primary" id="nextBtn">Siguiente</button>
+            <button type="button" class="btn btn-primary" id="confirmBtn" hidden>Confirmar</button>
+        </footer>
+    </div>
+
+    <script src="JS/tiempo-protegido.js"></script>
+</body>
+</html>
