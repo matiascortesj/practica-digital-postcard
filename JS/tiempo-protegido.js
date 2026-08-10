@@ -1,7 +1,7 @@
 (function () {
     // Reemplaza esta URL por la de tu propio deployment de Google Apps Script
     // (Extensiones > Apps Script > Implementar > Nueva implementación > Aplicación web).
-    const SHEET_ENDPOINT = 'REEMPLAZA_CON_TU_URL_DE_APPS_SCRIPT';
+    const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyrX6pm9bHd82sn6r56m8Gjt3a9NLNJT75KYiencke7iEhDEdbWO9IPWPOo3MLXRACcbA/exec';
 
     const TOTAL_STEPS = 4;
     let currentStep = 1;
